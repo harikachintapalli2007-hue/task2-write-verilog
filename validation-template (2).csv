@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (reset=0 enable=1 input_a=1 input_b=1),1,1,PASS,Python four-state reference check; see evidence/reference_validation.log
+T02,Missing input (enable=X; remaining inputs permit output),X,X,PASS,Python four-state reference check; see evidence/reference_validation.log
+T03,Constraint violation (input_a=Z; only 0 or 1 allowed),X,X,PASS,Python four-state reference check; see evidence/reference_validation.log

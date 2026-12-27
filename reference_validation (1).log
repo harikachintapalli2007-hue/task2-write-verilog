@@ -1,0 +1,19 @@
+DIGITAL CONTROLLER - REFERENCE VALIDATION LOG
+Method: Independent Python evaluation of the documented Boolean function using Verilog-like 4-state AND/NOT semantics.
+This is functional reference evidence, NOT an HDL simulator transcript.
+
+T01 NORMAL: reset=0 enable=1 input_a=1 input_b=1
+Expected=1 Observed=1 Result=PASS
+
+T02 MISSING INPUT: reset=0 enable=X input_a=1 input_b=1
+Expected=X Observed=X Result=PASS
+
+T03 CONSTRAINT VIOLATION: reset=0 enable=1 input_a=Z input_b=1
+Allowed input domain is {0,1}; Z is invalid. Verilog bitwise logic propagates an unknown result here.
+Expected=X Observed=X Result=PASS
+
+T04 RESET PRIORITY: reset=1 enable=1 input_a=1 input_b=1
+Expected=0 Observed=0 Result=PASS
+
+Dataset cross-check: all 16 supplied rows match output = (~reset) & enable & input_a & input_b.
+Note: Run tb/tb_digital_controller.v in Icarus Verilog or Vivado to obtain actual HDL simulation transcript and VCD waveform before claiming simulator-based validation.
